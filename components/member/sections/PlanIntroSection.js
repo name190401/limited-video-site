@@ -15,6 +15,14 @@ export default function PlanIntroSection({ videos = [] }) {
         <div className="grid grid-cols-2 gap-3">
           {videos.filter((video) => video.variant === 'short').map((video) => <VideoCard key={video.id} video={video} />)}
         </div>
+        {videos.some((video) => video.variant === 'kanni') && (
+          <>
+            <p className="font-semibold text-gold-600 text-[13px] tracking-[0.08em] mt-6 mb-3">簡易プレゼン</p>
+            <div className="grid grid-cols-2 gap-3">
+              {videos.filter((video) => video.variant === 'kanni').map((video) => <VideoCard key={video.id} video={video} />)}
+            </div>
+          </>
+        )}
       </div>
     </SectionShell>
   )
