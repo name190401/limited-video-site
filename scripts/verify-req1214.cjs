@@ -1,4 +1,5 @@
 // 2026-12-14 の依頼の実測: ① §09 福利厚生の担当名を「島泉（しまいずみ）」に、② §08 製品の4本を新しい動画に差し替えた。
+// 同日の返事で、BELLEQUAGE のカード名から「UV入り」を外した（製品（BELLEQUAGE））。
 // 使い方: NODE_PATH=/Users/hajime/.npm-global/lib/node_modules node scripts/verify-req1214.cjs
 // 検証サーバは ENABLE_ACCESS_LOGS=false で起動する（本番の Supabase にテストのログを書かない）。
 const { chromium } = require('playwright')
@@ -11,7 +12,7 @@ const BASE = process.env.BASE || 'http://localhost:3100'
 const PRODUCTS = [
   { tab: 'パーソナル', title: '製品（パーソナル）', id: 'X7cbhRuqnrY', old: 'tuSEuVC6SQU' },
   { tab: '全15品', title: '製品（プロダクト全15品）', id: 'Y6ILAOhIN2k', old: '4gJvVLprXJg' },
-  { tab: 'BELLEQUAGE', title: '製品（BELLEQUAGE：UV入り）', id: 'tWb17YC0Nao', old: 'XOo-ifRXVBw' },
+  { tab: 'BELLEQUAGE', title: '製品（BELLEQUAGE）', id: 'tWb17YC0Nao', old: 'XOo-ifRXVBw' },
   { tab: 'インナーケア', title: '製品（インナーケア）', id: 'IBFgMye1O1U', old: 'cbi5ySSheBA' },
 ]
 const NEW_TANTO = '担当：島泉（しまいずみ）'
@@ -114,7 +115,16 @@ const closeDialog = async (page) => {
     if (p.tab === 'パーソナル') await page.screenshot({ path: `${OUT}/req1214-playing-375.png` })
     await closeDialog(page)
   }
+  // 2026-12-14 の返事: BELLEQUAGE のカード名から「UV入り」を外す
   await sec08.scrollIntoViewIfNeeded()
+  await tabBtns.filter({ hasText: /^BELLEQUAGE$/ }).first().click()
+  await page.waitForTimeout(600)
+  const belleTitles = await sec08.locator('p', { hasText: /^製品（BELLEQUAGE/ }).allInnerTexts()
+  check('BELLEQUAGE のカード名が「製品（BELLEQUAGE）」ちょうど1つ', belleTitles.length === 1 && belleTitles[0].trim() === '製品（BELLEQUAGE）', JSON.stringify(belleTitles))
+  check('ページ全体に「UV入り」が無い（陰性）', !(await page.content()).includes('UV入り'))
+  await sec08.screenshot({ path: `${OUT}/req1214-sec08-belle-375.png` })
+  await tabBtns.filter({ hasText: /^インナーケア$/ }).first().click()
+  await page.waitForTimeout(600)
   await sec08.screenshot({ path: `${OUT}/req1214-sec08-375.png` })
 
   // 全体で古い ID が残っていないこと（§13 はもともと別の ID）
