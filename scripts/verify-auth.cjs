@@ -6,7 +6,7 @@ const { todayCode, readEnv, readEnvOptional } = require('./_login.cjs')
 
 const BASE = process.env.BASE || 'http://localhost:3100'
 const PLAN_IDS = ['KUYqhhJ_VMY', '1Pf9pBZKcHs', 'AcxykSFFl4o', 'Q2aHPK7DaBE']
-const PRODUCT_IDS = ['tuSEuVC6SQU', '4gJvVLprXJg', 'XOo-ifRXVBw', 'cbi5ySSheBA']
+const PRODUCT_IDS = ['X7cbhRuqnrY', 'Y6ILAOhIN2k', 'tWb17YC0Nao', 'IBFgMye1O1U'] // 2026-12-14 に4本とも差し替え
 const TRAINING_IDS = ['MSmZCalPv8k', '_dI-H_n7-Hs', 'VGE1ldPVLK8', 'ZC0cfGnM3RU', 'n-XHJeTc2Lc', 'H3ZscAXE4w8', 'hWvsTr2v1Co', 'xj6dIKdqo1c', 'a5CTH5irn6I']
 
 function jstDate(offsetDays = 0) {
