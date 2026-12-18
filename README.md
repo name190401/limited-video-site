@@ -109,10 +109,14 @@ NODE_PATH=/Users/hajime/.npm-global/lib/node_modules node scripts/verify-req0817
 | `verify-req0728.cjs` | 7/28要望（§12・§13・§14・製品タブ・PDF会員ゲート） |
 | `verify-req0805.cjs` | 8/05要望（福利厚生差し替え・全15品改称・§09 の表示） |
 | `verify-req0817.cjs` | 8/17要望（BMT差し替え・製品4タブと375px座標・§13 動画） |
+| `verify-req1203.cjs` | 12/03要望（§04 に「簡易プレゼン」。再生判定に陽性・陰性の対照） |
+| `verify-req1214.cjs` | 12/14要望（§09 福利厚生の担当名・§08 製品4本の差し替えと BELLEQUAGE のカード名・4本の再生） |
 | `verify-android-autoplay.cjs` | Android の自動再生ブロックを再現してミュートフォールバックを検証 |
 | `verify-player.cjs` / `verify-player2.cjs` | ライトボックスと自前プレーヤーの状態遷移 |
 | `verify-logs.cjs` | アクセスログ E2E（要 Supabase 稼働＋`ENABLE_ACCESS_LOGS=true`） |
 | `shoot-funnel.cjs` / `shoot-sec02.cjs` | スクショ撮影（出力は `../_screenshots/`） |
+
+`verify-req*.cjs` は依頼ごとの**その時点の**実測。後の依頼で担当名や動画を変えると、古い回のものは期待値が古くなって落ちる（いつも回す回帰は `verify-auth.cjs`）。
 
 型チェック・lint・ユニットテストは無い（TypeScript 不使用）。品質保証は上記の実測スクリプトと独立レビュアーで担保している。
 
